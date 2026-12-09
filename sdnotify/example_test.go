@@ -34,6 +34,8 @@ func Example_notify() {
 
 		for s := range c {
 			switch s {
+			// NOTE: this should match the value of `ReloadSignal=` specified
+			// in the systemd `.service` file. If unset, it defaults to `SIGHUP`
 			case syscall.SIGHUP:
 				// Notify systemd that we are reloading the application
 				_ = sdnotify.Reloading()
@@ -146,6 +148,8 @@ func Example_full() {
 
 		for s := range c {
 			switch s {
+			// NOTE: this should match the value of `ReloadSignal=` specified
+			// in the systemd `.service` file. If unset, it defaults to `SIGHUP`
 			case syscall.SIGHUP:
 				// Notify systemd that we are reloading the application
 				_ = sdnotify.Reloading()
